@@ -1,38 +1,100 @@
+# Docker Tutorial
+
 ## Overview
 
-A comprehensive guide to Docker containerization, covering fundamentals, best practices, and practical examples for building and managing containerized applications.
-
-## Table of Contents
-
-- [Getting Started](#getting-started)
-- [Installation](#installation)
-- [Basic Concepts](#basic-concepts)
-- [Docker Commands](#docker-commands)
-- [Examples](#examples)
+Docker is a containerization platform that allows you to package applications and their dependencies into isolated containers for consistent deployment across environments.
 
 ## Getting Started
 
-Docker is a containerization platform that packages your application and all its dependencies into a standardized unit called a container.
+### Installation
 
-## Installation
+- [Install Docker Desktop](https://www.docker.com/products/docker-desktop)
+- Verify installation: `docker --version`
 
-Visit [docker.com](https://www.docker.com) to download and install Docker for your operating system.
+### Basic Commands
 
-## Basic Concepts
+```bash
+docker run <image>           # Run a container
+docker build -t <name> .     # Build an image
+docker ps                    # List running containers
+docker pull <image>          # Download an image
+docker stop <container>      # Stop a container
+```
 
-- **Image**: A lightweight, standalone, executable package containing everything needed to run an application
-- **Container**: A running instance of a Docker image
-- **Registry**: A repository for storing and sharing Docker images
+## Commonly used commands in docker:
 
-## Docker Commands
+1. Build a image.
+   - `docker build -t "image-name" .`
+   - `docker build -f "Dockerfile.dev" -t "image-name" .`
 
-Common Docker commands to get you started:
+2. Run a container.
+   - `docker run -it --rm --name "container-name" -p 5000:5000 "image-name"`
+   - `docker run -it -d --rm --name "container-name" -p 5000:5000 "image-name"`
+   - with -d: detach -> run a container in the background.
 
-- `docker run` - Create and run a container
-- `docker build` - Build an image from a Dockerfile
-- `docker ps` - List running containers
-- `docker pull` - Download an image from a registry
+3. Stop a container.
+   - `docker stop "container-name"`
 
-## Examples
+4. Stop all running containers.
+   - `docker stop $(docker ps -a -q)`
 
-Check the `/examples` directory for practical Docker usage examples.
+5. Show all images.
+   - `docker images`
+
+6. Delete a image.
+   - `docker rmi "image-id|image-name"`
+
+7. Delete all images.
+   - `docker rmi $(docker images -q)`
+
+8. Show all running containers.
+   - `docker ps`
+
+9. Show all containers.
+   - `docker ps -a`
+
+10. Delete a stopped container.
+    - `docker rm "container-name"`
+
+11. Delete all stopped containers.
+    - `docker rm $(docker ps -a -q)`
+
+12. Kill all running containers.
+    - `docker kill $(docker ps -q)`
+
+## Commonly used commands in docker-compose:
+
+1. Build and rebuild a image.
+   - `docker-compose up --build`
+   - `docker-compose -f "docker-compose.dev.yml" up --build`
+
+2. Run and start containers.
+   - `docker-compose up`
+   - `docker-compose -f "docker-compose.dev.yml" up`
+
+3. Stop and clear containers.
+   - `docker-compose down`
+   - `docker-compose -f "docker-compose.dev.yml" down`
+
+4. Stop and clear containers, volumes.
+   - `docker-compose down -v`
+   - `docker-compose -f "docker-compose.dev.yml" down -v`
+
+## Key Concepts
+
+### Images
+
+Blueprints for containers. Built from Dockerfiles.
+
+### Containers
+
+Running instances of images. Isolated environments with their own filesystem and processes.
+
+### Dockerfile
+
+Configuration file that defines how to build a Docker image.
+
+## Useful Resources
+
+- [Docker Documentation](https://docs.docker.com)
+- [Docker Hub](https://hub.docker.com)
